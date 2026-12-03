@@ -68,7 +68,7 @@ public:
 	}
 
 	friend
-	auto kepler_custom_is_trivially_relocatable(MyBuffer) -> fr::FalseC;
+	auto fr_custom_is_trivially_relocatable(MyBuffer) -> fr::FalseC;
 
 	auto data() const noexcept -> std::span<const int> { return {_data.get(), _size.value()}; }
 	auto data() noexcept -> std::span<int> { return {_data.get(), _size.value()}; }
@@ -100,7 +100,7 @@ public:
 	}
 
 	friend
-	auto kepler_custom_is_trivially_relocatable(MyData) -> fr::TrueC;
+	auto fr_custom_is_trivially_relocatable(MyData) -> fr::TrueC;
 
 	auto data() const noexcept -> std::span<const int> { return {_data.get(), _size.value()}; }
 	auto data() noexcept -> std::span<int> { return {_data.get(), _size.value()}; }
