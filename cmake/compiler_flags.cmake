@@ -108,10 +108,6 @@ set(clang_gcc_warnings
 	-Wdouble-promotion
 	# Warn on security issues around functions that format output (i.e. `printf`)
 	-Wformat=2
-	# Warn if a global function is defined without a previous prototype declaration
-	$<$<COMPILE_LANGUAGE:C>:-Wmissing-prototypes>
-	# Warn if a function is declared or defined without specifying the argument types
-	$<$<COMPILE_LANGUAGE:C>:-Wstrict-prototypes>
 	# Warn if an undefined identifier is evaluated in an #if directive.
 	# Such identifiers are replaced with zero
 	-Wundef
@@ -211,6 +207,8 @@ set(clang_gcc_errors
 	-Werror=switch
 	# Error when a switch case falls through. Use `[[fallthrough]]` to fix
 	-Werror=implicit-fallthrough
+	# >Error if a function is declared or defined without specifying the argument types
+	$<$<COMPILE_LANGUAGE:C>:-Werror=strict-prototypes>
 )
 
 set(clang_errors
